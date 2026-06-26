@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Archana ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+overflow:hidden;
+}
+
+.card{
+width:90%;
+max-width:650px;
+background:#fff;
+padding:40px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+text-align:center;
+animation:fade .8s;
+}
+
+h1{
+color:#ff4f81;
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+line-height:1.8;
+color:#555;
+margin-bottom:30px;
+}
+
+button{
+padding:14px 30px;
+font-size:17px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+margin:10px;
+transition:.3s;
+}
+
+.yes{
+background:#ff4f81;
+color:white;
+}
+
+.yes:hover{
+transform:scale(1.05);
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float 5s linear infinite;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+<h1>Hey Archana ❤️</h1>
+
+<p>
+I made this because I wanted to tell you something from my heart.
+</p>
+
+<button class="yes" onclick="nextPage()">
+Open 💌
+</button>
+
+</div>
+
+<script>
+
+let page=0;
+
+function nextPage(){
+
+page++;
+
+if(page===1){
+
+document.getElementById("card").innerHTML=`
+
+<h1>I'm Sorry 🥺</h1>
+
+<p>
+Archana,
+
+When I asked you for something you weren't comfortable with,
+I didn't think enough about how it could make you feel.
+
+I'm genuinely sorry for making you uncomfortable.
+That wasn't fair to you.
+</p>
+
+<button class="yes" onclick="nextPage()">
+Continue ❤️
+</button>
+
+`;
+
+}
+
+else if(page===2){
+
+document.getElementById("card").innerHTML=`
+
+<h1>You Matter More ❤️</h1>
+
+<p>
+
+Your comfort matters.
+
+Your feelings matter.
+
+Your trust matters.
+
+You never have to do anything just because I ask.
+
+I want to be someone who makes you feel safe, respected,
+and loved.
+
+</p>
+
+<button class="yes" onclick="nextPage()">
+One Last Page 🌸
+</button>
+
+`;
+
+}
+
+else{
+
+document.getElementById("card").innerHTML=`
+
+<h1>I Love You, Archana ❤️</h1>
+
+<p>
+
+I'm not expecting this apology to fix everything.
+
+I just wanted you to know that I understand my mistake,
+I'm learning from it,
+and I want to be better.
+
+Thank you for always being honest with me.
+
+I hope I can earn back your trust.
+
+❤️
+
+</p>
+
+<button class="yes" onclick="showLove()">
+Thank You ❤️
+</button>
+
+`;
+
+}
+
+}
+
+function showLove(){
+
+for(let i=0;i<80;i++){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=["❤️","💕","💖","🌸","🩷"][Math.floor(Math.random()*5)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
